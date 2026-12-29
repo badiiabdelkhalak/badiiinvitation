@@ -4,12 +4,866 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invitation</title>
+
+<!-- ==================== TEXTES ET RÉGLAGES (à modifier ici) ==================== -->
+<script type="application/json" id="contenu">
+{
+  "titre_onglet": "Notre mariage",
+  "prenom_1": "BADII",
+  "prenom_2": "MARAM",
+  "liaison": "&",
+  "date_texte": " Vendredi 22 octobre 2027",
+  "date_compte_a_rebours": "2027-10-22T20:00:00+01:00",
+  "photo": "accueil.jpg",
+  "photo_fin": "soir.jpg",
+
+  "ouverture_auto_secondes": 3,
+  "defilement_auto_secondes": 3,
+  "porte_texte": "Touchez pour ouvrir",
+
+  "carte_basmala": "﷽",
+  "carte_verset": "« وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا »",
+  "carte_familles": "Les familles Fehri Abdelkhalek et Ridha Ben Hmida",
+  "carte_invitation": "ont la joie de vous convier au mariage de leurs enfants",
+  "carte_salle": "Salle des fêtes",
+  "carte_heure": "à 20:00",
+  "carte_fin": "Que la joie soit aussi dans vos maisons",
+  "defiler": "Faites défiler pour ouvrir l'enveloppe",
+
+  "compteur_titre": "On compte les jours",
+  "compteur_jours": "jours",
+  "compteur_heures": "heures",
+  "compteur_minutes": "minutes",
+  "compteur_secondes": "secondes",
+  "compteur_fini": "C'est le grand jour !",
+
+  "lieu_titre": "Nous retrouver",
+  "lieu_nom": "Tazarka",
+  "lieu_adresse": "GRWP+W37, Tazarka 8024",
+  "lieu_bouton": "Ouvrir dans Google Maps",
+
+  "message": "Vous avoir près de nous sera notre plus beau cadeau.",
+  "signature": "À très bientôt",
+  "bouton_refermer": "Refermer l'invitation",
+
+  "bouton_langue": "العربية",
+
+  "arabe": {
+    "bouton_langue": "Français",
+    "titre_onglet": "حفل زفافنا",
+    "prenom_1": "بديع",
+    "prenom_2": "مرام",
+    "liaison": "و",
+    "date_texte": "الجمعة 22 أكتوبر 2027",
+    "porte_texte": "المس لفتح الدعوة",
+    "carte_salutation": "بعد إهدائكم عاطر التحية وأزكى السلام،",
+    "carte_familles": "تتشرف عائلة فهري عبد الخالق وعائلة رضا بن حميدة",
+    "carte_invitation": "بدعوتكم إلى حفل زفاف ابنيهما",
+    "carte_details": "وذلك بمشيئة الله يوم الجمعة 22 أكتوبر 2027 على الساعة 8 ليلًا بقاعة الأفراح تازركة",
+    "carte_fin": "ولكم العاقبة في الأفراح والمسرات",
+    "defiler": "مرّر للأسفل لفتح الظرف",
+    "compteur_titre": "نعدّ الأيام",
+    "compteur_jours": "يوم",
+    "compteur_heures": "ساعة",
+    "compteur_minutes": "دقيقة",
+    "compteur_secondes": "ثانية",
+    "compteur_fini": "حان اليوم الكبير!",
+    "lieu_titre": "مكان الحفل",
+    "lieu_nom": "تازركة",
+    "lieu_bouton": "افتح في خرائط Google",
+    "message": "وجودكم معنا أجمل هدية.",
+    "signature": "إلى اللقاء القريب",
+    "bouton_refermer": "أغلق الدعوة"
+  }
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Gilda+Display&family=Mirza:wght@400;500&family=Mulish:wght@400;700&family=Amiri&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+
+<!-- ==================== STYLES ==================== -->
+<style>
+:root {
+  --paper: #fbf4ec;
+  --gold-light: #e6c795;
+  --mauve: #7a3565;
+  --plum: #5f1c43;
+  --night: #48133a;
+  --ink: #3d2236;
+  --script: 'Pinyon Script', 'Mirza', cursive;
+  --serif: 'Gilda Display', 'Mirza', serif;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font:
+    400 1.1rem/1.65 Mulish,
+    Almarai,
+    sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+body.closed {
+  overflow: hidden;
+}
+h1,
+h2 {
+  font-weight: 400;
+  text-wrap: balance;
+}
+h2 {
+  font: 400 clamp(2.1rem, 5.5vw, 3.4rem)/1.2 var(--serif);
+  color: var(--night);
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--mauve);
+  outline-offset: 4px;
+}
+[hidden] {
+  display: none !important;
+}
+.button {
+  display: inline-block;
+  border: 1px solid #cda869;
+  margin-top: 28px;
+  padding: 14px 30px;
+  border-radius: 99px;
+  background: var(--mauve);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+.button:hover {
+  background: var(--plum);
+}
+
+/* ---------- Langue et arabe ---------- */
+#lang {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 11;
+  padding: 9px 20px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--plum);
+  font-weight: 700;
+  box-shadow: 0 2px 10px #320a2833;
+}
+#lang:hover {
+  background: var(--mauve);
+  color: #fff;
+}
+[lang='ar'] h1 {
+  line-height: 1.25;
+}
+[lang='ar'] h2 {
+  font-size: clamp(2.6rem, 6vw, 3.9rem);
+}
+[lang='ar'] .bye-text {
+  font-size: clamp(2.5rem, 6.5vw, 4.2rem);
+}
+
+/* ---------- Ouverture : carte ivoire et cachet de cire ---------- */
+#gate {
+  --gold: #cda869;
+  --c: min(66vw, 49vh, 460px);
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 42%, #642150, #48133a 55%, #320a28);
+  transform: scale(1.5);
+  transition:
+    transform 1.3s 1.2s ease-in,
+    opacity 0.8s 1.7s,
+    visibility 0s 2.5s;
+}
+.closed #gate {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+#gate svg {
+  overflow: visible;
+}
+[data-art] svg {
+  display: block;
+  width: 100%;
+}
+.night,
+.sprig,
+.posy {
+  position: absolute;
+  pointer-events: none;
+}
+.night {
+  width: min(70vw, 560px);
+  opacity: 0.5;
+}
+.night-a {
+  right: -9%;
+  top: -7%;
+}
+.night-b {
+  left: -9%;
+  bottom: -7%;
+  transform: rotate(180deg);
+}
+.gilt {
+  position: absolute;
+  inset: 16px;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+}
+.gilt::before,
+.gilt::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: solid var(--gold);
+  border-width: 0;
+  background:
+    radial-gradient(circle at 0 0, transparent 17px, var(--gold) 17.5px 18.5px, transparent 19px) 0 0/22px 22px no-repeat,
+    radial-gradient(circle at 100% 0, transparent 17px, var(--gold) 17.5px 18.5px, transparent 19px) 100% 0/22px 22px no-repeat,
+    radial-gradient(circle at 0 100%, transparent 17px, var(--gold) 17.5px 18.5px, transparent 19px) 0 100%/22px 22px no-repeat,
+    radial-gradient(circle at 100% 100%, transparent 17px, var(--gold) 17.5px 18.5px, transparent 19px) 100% 100%/22px 22px no-repeat;
+}
+.gilt::after {
+  inset: 0;
+}
+.sprig {
+  width: min(34vw, 250px);
+}
+.sprig-a {
+  left: 42px;
+  top: 36px;
+}
+.sprig-b {
+  right: 42px;
+  bottom: 36px;
+  transform: rotate(180deg);
+}
+.folder {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: var(--c);
+  aspect-ratio: 5/7.6;
+  transform: translate(-50%, -50%);
+  perspective: 1600px;
+  filter: drop-shadow(0 22px 30px #1c041599);
+}
+.page,
+.cover {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #f6ebe0, #e6d3c6);
+}
+.page {
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  font: 400 calc(var(--c) * 0.2)/1.05 var(--script);
+  color: #5f1c43;
+}
+.page em {
+  font: 400 0.4em/1.5 var(--serif);
+}
+.cover {
+  overflow: hidden;
+  transform-origin: left;
+  backface-visibility: hidden;
+  transform: rotateY(-125deg);
+  transition: transform 1.5s 0.35s cubic-bezier(0.5, 0, 0.3, 1);
+}
+.closed .cover {
+  transform: none;
+  transition: none;
+}
+.closed #gate:hover .cover {
+  transform: rotateY(-7deg);
+  transition: transform 0.5s;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 5.5%;
+  border: 1px solid #a98450;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 46%;
+  height: 1px;
+  background: #a98450;
+}
+.posy {
+  width: 66%;
+  z-index: 1;
+}
+.posy-b {
+  width: 58%;
+}
+.posy-a {
+  left: -5%;
+  top: -3%;
+}
+.posy-b {
+  right: -5%;
+  bottom: -3%;
+  transform: rotate(180deg);
+}
+.seal {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 46%;
+  width: 27%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 5px 6px #2a081e80);
+  transition:
+    transform 0.35s,
+    opacity 0.35s;
+  display: grid;
+  place-items: center;
+}
+.seal > * {
+  grid-area: 1/1;
+}
+.seal [data-art] {
+  width: 100%;
+}
+.seal b {
+  font: 400 calc(var(--c) * 0.074)/1 var(--script);
+  color: #e6c48c;
+  white-space: nowrap;
+}
+body:not(.closed) .seal {
+  transform: translate(-50%, -50%) scale(1.35);
+  opacity: 0;
+}
+.cover-text {
+  position: absolute;
+  z-index: 2;
+  left: 8%;
+  right: 8%;
+  top: 57%;
+  text-align: center;
+  font: 400 calc(var(--c) * 0.042)/1.4 var(--serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5a3345;
+}
+.gate-label {
+  position: absolute;
+  left: 50%;
+  top: calc(46% + var(--c) * 0.76 + 3.5vh);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: 88vw;
+  padding: 12px 26px;
+  border: 1px solid var(--gold);
+  border-radius: 99px;
+  background: #320a28cc;
+  color: #f0d9b4;
+  font: 400 0.92rem/1.4 var(--serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: opacity 0.3s;
+  opacity: 0;
+}
+.closed .gate-label {
+  opacity: 1;
+}
+.gate-label svg {
+  width: 20px;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    transform: scale(0.75);
+  }
+}
+[lang='ar'] .cover-text,
+[lang='ar'] .gate-label {
+  letter-spacing: 0;
+  font-size: 1.15rem;
+}
+.closed #lang {
+  top: 32px;
+  right: 34px;
+  background: #320a28;
+  color: #f0d9b4;
+  box-shadow: 0 0 0 1px #cda869;
+}
+
+/* ---------- Accueil ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  background: var(--night);
+  color: #fff;
+}
+.shot {
+  position: relative;
+  overflow: hidden;
+  background: #5b2a4d;
+}
+.shot img {
+  position: absolute;
+  inset: -5% 0;
+  width: 100%;
+  height: 110%;
+  object-fit: cover;
+  translate: 0 var(--shift, 0);
+  scale: 1.18;
+  transition: scale 3s 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+body:not(.closed) .shot img {
+  scale: 1;
+}
+.names {
+  align-self: center;
+  padding: 20px 30px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+h1 {
+  font: 400 clamp(4.4rem, 10.5vw, 10rem)/1 var(--script);
+  color: var(--gold-light);
+}
+h1 span,
+h1 em {
+  display: block;
+}
+h1 em {
+  font: 400 0.28em/1.5 var(--serif);
+  color: #fff;
+}
+.names p {
+  margin-top: 26px;
+  font: 400 1.45rem/1.4 var(--serif);
+}
+.hero-r {
+  position: absolute;
+  pointer-events: none;
+  width: min(19vw, 32vh, 300px);
+  right: -16px;
+  bottom: -16px;
+  transform: rotate(180deg);
+}
+[lang='ar'] .hero-r {
+  right: auto;
+  left: -16px;
+  transform: scaleY(-1);
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template: 56% 44%/1fr;
+  }
+  h1 {
+    font-size: clamp(3.6rem, 17vw, 6rem);
+    line-height: 0.92;
+  }
+  [lang='ar'] h1 {
+    font-size: 4.6rem;
+    line-height: 0.95;
+  }
+  .names {
+    padding: 6px 20px;
+  }
+  .names p {
+    margin-top: 10px;
+    font-size: 1.2rem;
+  }
+  .hero-r,
+  [lang='ar'] .hero-r {
+    width: 30vw;
+  }
+}
+
+/* ---------- Enveloppe et carte ---------- */
+.post {
+  --w: min(90vw, 560px);
+  height: 380vh;
+  background: linear-gradient(#f3e6dc, var(--paper));
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.env {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  aspect-ratio: 3/2;
+  will-change: transform;
+}
+.env svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.env-front {
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 22px 26px #320a2855);
+}
+.env-back {
+  z-index: 0;
+}
+.env-flap {
+  z-index: 4;
+  transform-origin: top;
+}
+.pearls {
+  fill: none;
+  stroke: var(--gold-light);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 0 13;
+}
+.monogram {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  transform: translate(-50%, -50%);
+  font: 400 calc(var(--w) * 0.1)/1 var(--script);
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+.card-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.card {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--w) * 0.44);
+  width: calc(var(--w) * 0.88);
+  padding: calc(var(--w) * 0.1) calc(var(--w) * 0.09) calc(var(--w) * 0.11);
+  overflow: hidden;
+  text-align: center;
+  transform-origin: top;
+  pointer-events: auto;
+  will-change: transform;
+  color: #80591a;
+  background: #fffefb;
+  box-shadow: 0 8px 24px #320a2838;
+  font: 400 clamp(0.98rem, calc(var(--w) * 0.031), 1.1rem)/1.5 var(--serif);
+}
+/* double filet doré */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--w) * 0.032);
+  border: 4px double #c39a4e;
+}
+.card > * {
+  position: relative;
+}
+.corner {
+  position: absolute !important;
+  width: 34%;
+  pointer-events: none;
+}
+.k1 {
+  left: -5%;
+  top: -3%;
+}
+.k2 {
+  right: -5%;
+  top: -3%;
+  transform: scaleX(-1);
+}
+.k3 {
+  left: -5%;
+  bottom: -3%;
+  transform: scaleY(-1);
+}
+.k4 {
+  right: -5%;
+  bottom: -3%;
+  transform: rotate(180deg);
+}
+.card p {
+  text-wrap: balance;
+}
+.card p + p {
+  margin-top: 4px;
+}
+.card-ar {
+  font-family: Mirza, serif;
+  font-size: 1.18em;
+  line-height: 1.45;
+}
+.card .basmala {
+  font:
+    400 calc(var(--w) * 0.043)/1.7 Amiri,
+    serif;
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+.card .verse {
+  font:
+    400 calc(var(--w) * 0.034)/1.95 Amiri,
+    serif;
+  color: var(--plum);
+  padding: 0 7%;
+  margin-bottom: 8px;
+}
+.card h2 {
+  margin: 6px 0;
+  font: 400 calc(var(--w) * 0.108)/1.1 var(--script);
+  color: var(--mauve);
+}
+.card-ar h2 {
+  font:
+    500 calc(var(--w) * 0.09)/1.25 Mirza,
+    serif;
+}
+.card h2 em {
+  font: 400 0.5em var(--serif);
+  color: #80591a;
+}
+.flourish {
+  display: block;
+  width: 44%;
+  margin: 12px auto;
+  fill: none;
+  stroke: #c39a4e;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.flourish .gem {
+  fill: #c39a4e;
+  stroke: none;
+}
+.card .wish {
+  margin-top: 12px;
+  font-style: italic;
+}
+.card .card-ar .wish {
+  font-style: normal;
+  color: var(--plum);
+  margin-top: 8px;
+}
+.card-map {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--plum);
+  font:
+    700 0.95rem Mulish,
+    Almarai,
+    sans-serif;
+  text-underline-offset: 5px;
+}
+.scroll-hint {
+  position: absolute;
+  z-index: 5;
+  inset: auto 16px 4vh;
+  text-align: center;
+  font-weight: 700;
+  color: var(--plum);
+  pointer-events: none;
+}
+
+/* ---------- Compte à rebours ---------- */
+.count {
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+  color: #fff;
+  padding: 14vh 24px;
+  text-align: center;
+}
+.count h2 {
+  color: var(--gold-light);
+}
+.count > :not(.night) {
+  position: relative;
+}
+.numbers {
+  max-width: 900px;
+  margin: 44px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px 12px;
+}
+.numbers strong {
+  display: block;
+  font: 400 clamp(3.2rem, 9vw, 6.4rem)/1.1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+@media (max-width: 560px) {
+  .numbers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Lieu ---------- */
+.venue {
+  display: grid;
+  grid-template-columns: minmax(300px, 2fr) 3fr;
+  min-height: 80vh;
+  background: #fff;
+}
+.venue-text {
+  align-self: center;
+  padding: 60px clamp(24px, 5vw, 80px);
+}
+.place {
+  margin-top: 18px;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.venue iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border: 0;
+  background: #efe3da;
+}
+@media (max-width: 800px) {
+  .venue {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Fin ---------- */
+.bye {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 80px 24px;
+  text-align: center;
+  color: #fff;
+  background: #32092a;
+}
+.bye > img {
+  object-position: 26%;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bye::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #32092aa6;
+}
+.bye > :not(img) {
+  position: relative;
+  z-index: 1;
+}
+.bye-text {
+  max-width: 15em;
+  margin-bottom: 18px;
+  font: 400 clamp(2rem, 6vw, 3.8rem)/1.25 var(--serif);
+  text-wrap: balance;
+}
+
+.js .rise {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.9s,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .rise.in {
+  opacity: 1;
+  transform: none;
+}
+.error {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  padding: 30px;
+  background: #fff;
+  text-align: center;
+  white-space: pre-line;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+  #gate {
+    transform: none;
+  }
+  .js .rise {
+    opacity: 1;
+    transform: none;
+  }
+  .post {
+    height: auto;
+  }
+  .stage {
+    position: static;
+    height: auto;
+    padding: 60px 0;
+  }
+  .env,
+  .scroll-hint {
+    display: none;
+  }
+  .card-clip {
+    position: static;
+  }
+  .card {
+    position: static;
+    margin: auto;
+  }
+}
+</style>
 </head>
-<!-- Tous les textes viennent de contenu.txt : data-t="nom_du_champ" -->
+
+<!-- ==================== PAGE ==================== -->
+<!-- Les textes viennent du bloc JSON « contenu » : data-t="nom_du_champ" -->
 <body class="closed">
 
 <button id="lang" type="button" data-t="bouton_langue"></button>
@@ -136,6 +990,359 @@
   </section>
 </main>
 
-<script src="main.js"></script>
+<!-- ==================== SCRIPT ==================== -->
+<script>
+const $ = id => document.getElementById(id);
+const body = document.body;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+
+/* ---------- Dessins : roses, rameaux dorés, cire ---------- */
+function rose(x, y, r, fill, edge, turn = 0) {
+  let out = '';
+  [
+    [5, 1],
+    [5, 0.86],
+    [5, 0.69],
+    [4, 0.52],
+    [4, 0.37],
+    [3, 0.25],
+    [3, 0.14],
+  ].forEach(([n, k], ring) => {
+    const L = r * k,
+      W = L * (ring < 3 ? 1.02 : 1.25);
+    const d = `M0 0C${-W * 0.5} ${-L * 0.12} ${-W * 0.92} ${-L * 0.8} ${-W * 0.3} ${-L * 0.97}Q0 ${-L * 1.05} ${W * 0.3} ${-L * 0.97}C${W * 0.92} ${-L * 0.8} ${W * 0.5} ${-L * 0.12} 0 0Z`;
+    for (let i = 0; i < n; i++) {
+      const a = turn + ring * 27 + (i * 360) / n + ((i * 37) % 9) - 4;
+      out += `<g transform="rotate(${a})"><path d="${d}" transform="translate(0 ${-r * 0.02}) scale(1.07)" fill="#2b0a24" opacity=".2"/><path d="${d}" fill="url(#${fill})" stroke="${edge}" stroke-width="${r * 0.013}"/></g>`;
+    }
+  });
+  return `<g transform="translate(${x} ${y})">${out}</g>`;
+}
+// Rameau : tige courbe et feuilles qui rapetissent vers la pointe
+function sprig(x, y, angle, len, fill = 'gLeaf', edge = '#e8cf9f') {
+  let out = `<path d="M0 0Q${len * 0.5} ${-len * 0.16} ${len} 0" fill="none" stroke="${edge}" stroke-width="${len * 0.012}"/>`;
+  for (let i = 1; i <= 9; i++) {
+    const t = i / 9,
+      px = len * t,
+      py = -len * 0.32 * t * (1 - t),
+      s = len * (0.27 - t * 0.13),
+      side = i % 2 ? 1 : -1;
+    const a = i === 9 ? 0 : side * (50 - t * 16);
+    out += `<g transform="translate(${px} ${py}) rotate(${a})"><path d="M0 0C${s * 0.25} ${-s * 0.34} ${s * 0.7} ${-s * 0.3} ${s} 0C${s * 0.7} ${s * 0.3} ${s * 0.25} ${s * 0.34} 0 0Z" fill="url(#${fill})" stroke="${edge}" stroke-width="${len * 0.006}"/><path d="M0 0H${s * 0.85}" stroke="${edge}" stroke-width="${len * 0.005}" opacity=".7"/></g>`;
+  }
+  return `<g transform="translate(${x} ${y}) rotate(${angle})">${out}</g>`;
+}
+const art = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${inner}</svg>`;
+const gold = '#e6c795';
+function posy(turn) {
+  return art(
+    300,
+    330,
+    sprig(120, 60, 4, 165) +
+      sprig(130, 95, 24, 130) +
+      sprig(60, 160, 84, 160) +
+      sprig(85, 150, 58, 120) +
+      sprig(90, 90, 45, 135) +
+      rose(182, 48, 40, 'gPale', gold, turn + 20) +
+      rose(48, 172, 45, 'gMauve', gold, turn + 50) +
+      rose(92, 84, 80, 'gMauve', gold, turn),
+  );
+}
+const nightArt = turn => {
+  const e = '#7d3f6c';
+  return art(
+    400,
+    400,
+    sprig(200, 190, 125, 210, 'gNight', e) +
+      sprig(150, 130, 165, 170, 'gNight', e) +
+      sprig(270, 230, 88, 180, 'gNight', e) +
+      rose(140, 90, 80, 'gNight', e, turn + 30) +
+      rose(270, 140, 125, 'gNight', e, turn),
+  );
+};
+function wax() {
+  let d = '';
+  for (let i = 0; i <= 90; i++) {
+    const a = (i / 90) * 2 * Math.PI,
+      r = 46 + 2.6 * Math.sin(a * 9) + 1.4 * Math.sin(a * 4 + 1);
+    d += `${i ? 'L' : 'M'}${50 + r * Math.cos(a)} ${50 + r * Math.sin(a)}`;
+  }
+  return art(
+    100,
+    100,
+    `<path d="${d}Z" fill="url(#gWax)"/><circle cx="50" cy="50" r="36" fill="#541739" stroke="#2f0820" stroke-width="2.5"/><path d="M18 61A34 34 0 0 0 82 61" fill="none" stroke="#a65c83" stroke-width="1.5" opacity=".8"/><path d="M17 30Q26 14 44 9" fill="none" stroke="#d69ab9" stroke-width="3" stroke-linecap="round" opacity=".55"/>`,
+  );
+}
+const drawings = {
+  nightA: nightArt(0),
+  nightB: nightArt(40),
+  posyA: posy(0),
+  posyB: posy(35),
+  wax: wax(),
+  sprigA: art(200, 200, sprig(8, 190, -80, 165) + sprig(20, 60, -8, 130)),
+  sprigB: art(200, 200, sprig(8, 190, -80, 175) + sprig(20, 50, 2, 140)),
+};
+document.querySelectorAll('[data-art]').forEach(el => {
+  el.innerHTML = drawings[el.dataset.art];
+});
+
+// Fleurs de l'enveloppe : doublure du rabat et bas de la poche
+$('liner').innerHTML =
+  sprig(300, 120, 25, 190) +
+  sprig(300, 120, 155, 190) +
+  sprig(300, 90, 0, 230) +
+  sprig(300, 90, 180, 230) +
+  sprig(300, 130, 90, 130) +
+  rose(300, 170, 40, 'gPale', gold, 10) +
+  rose(215, 95, 48, 'gMauve', gold, 30) +
+  rose(385, 95, 48, 'gMauve', gold, 60) +
+  rose(300, 58, 42, 'gPale', gold, 45) +
+  rose(110, 32, 30, 'gPale', gold) +
+  rose(490, 32, 30, 'gPale', gold, 20);
+$('pocketArt').innerHTML =
+  sprig(260, 385, 184, 215) +
+  sprig(340, 385, -4, 215) +
+  sprig(240, 370, 212, 170) +
+  sprig(360, 370, -32, 170) +
+  sprig(285, 350, 250, 90) +
+  sprig(315, 350, -70, 90) +
+  rose(212, 388, 42, 'gPale', gold, 15) +
+  rose(388, 388, 42, 'gPale', gold, 50) +
+  rose(300, 372, 66, 'gMauve', gold);
+
+/* ---------- Page ---------- */
+function start(content) {
+  const root = document.documentElement;
+  const seen = new IntersectionObserver(
+    es =>
+      es.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          seen.unobserve(e.target);
+        }
+      }),
+    { threshold: 0.15 },
+  );
+  let c,
+    onScroll = () => {};
+
+  // Affiche une langue ; un champ absent du bloc "arabe" reprend la valeur française
+  function show(lang) {
+    c = lang === 'ar' ? { ...content, ...content.arabe } : content;
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    $('lang').lang = lang === 'ar' ? 'fr' : 'ar';
+    document.title = c.titre_onglet;
+    document.querySelectorAll('[data-t]').forEach(el => {
+      el.textContent = c[el.dataset.t] ?? '';
+    });
+
+    // La carte montre toujours les deux langues
+    const arabic = { ...content, ...content.arabe };
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      el.textContent = content[el.dataset.fr] ?? '';
+    });
+    document.querySelectorAll('[data-ar]').forEach(el => {
+      el.textContent = arabic[el.dataset.ar] ?? '';
+    });
+
+    // Google Maps : lien et carte utilisent lieu_adresse
+    const q = encodeURIComponent(c.lieu_adresse);
+    $('mapLink').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+    $('map').src = `https://www.google.com/maps?q=${q}&hl=${lang}&z=15&output=embed`;
+
+    // Un prénom tout en majuscules est illisible en écriture anglaise : BADII -> Badii
+    const nice = n => (n === n.toUpperCase() ? n.toLowerCase().replace(/(^|[\s-])\p{L}/gu, m => m.toUpperCase()) : n);
+    $('n1').textContent = nice(c.prenom_1);
+    $('n2').textContent = nice(c.prenom_2);
+    $('c1').textContent = nice(content.prenom_1);
+    $('c2').textContent = nice(content.prenom_2);
+    // Initiales françaises dans les deux langues
+    $('monogram').textContent = `${content.prenom_1.trim()[0] ?? ''} & ${content.prenom_2.trim()[0] ?? ''}`;
+    $('g1').textContent = nice(c.prenom_1);
+    $('g2').textContent = nice(c.prenom_2);
+    $('sealText').textContent = $('monogram').textContent.replaceAll(' ', '');
+    $('cardMap').href = $('mapLink').href;
+
+    for (const [id, src] of [
+      ['photo', c.photo],
+      ['photoFin', c.photo_fin],
+    ]) {
+      $(id).hidden = !src;
+      if (src) $(id).src = src;
+    }
+    onScroll();
+  }
+  const saved = () => {
+    try {
+      return localStorage.getItem('langue');
+    } catch {
+      return null;
+    }
+  };
+  $('lang').hidden = !content.arabe;
+  $('lang').onclick = () => {
+    const next = root.lang === 'ar' ? 'fr' : 'ar';
+    try {
+      localStorage.setItem('langue', next);
+    } catch {}
+    show(next);
+    tick();
+  };
+  show(content.arabe && saved() === 'ar' ? 'ar' : 'fr');
+
+  // Carte
+  let autoTimer,
+    autoFrame,
+    gliding = false;
+  const stopAuto = () => {
+    clearTimeout(autoTimer);
+    cancelAnimationFrame(autoFrame);
+  };
+  const OPENING = 2500; // durée de l'animation d'ouverture
+  const open = () => {
+    body.classList.remove('closed');
+    $('main').inert = false;
+    gliding = false;
+    waitThenGlide(OPENING);
+  };
+  $('gate').onclick = open;
+
+  // Si le visiteur reste sur l'accueil, défilement doux jusqu'à la carte
+  function waitThenGlide(extra = 0) {
+    stopAuto();
+    const delay = Number(content.defilement_auto_secondes) || 0;
+    if (!delay || reduced || document.hidden || gliding) return;
+    autoTimer = setTimeout(
+      () => {
+        if (scrollY < innerHeight * 0.1) glideToCard();
+      },
+      extra + delay * 1000,
+    );
+  }
+  function glideToCard() {
+    gliding = true;
+    const from = scrollY,
+      begin = performance.now(),
+      duration = 9000;
+    const move = now => {
+      const t = Math.min(1, (now - begin) / duration);
+      const post = $('post'),
+        to = post.offsetTop + (post.offsetHeight - innerHeight) * 0.9;
+      scrollTo({ top: from + (to - from) * t * t * (3 - 2 * t), behavior: 'instant' });
+      if (t < 1) autoFrame = requestAnimationFrame(move);
+    };
+    autoFrame = requestAnimationFrame(move);
+  }
+  // Sans clic sur la carte fermée : ouverture automatique
+  function waitThenOpen() {
+    stopAuto();
+    const delay = Number(content.ouverture_auto_secondes) || 0;
+    if (!delay || reduced || document.hidden) return;
+    autoTimer = setTimeout(open, delay * 1000);
+  }
+  // Le visiteur garde la main : un geste arrête le défilement ; s'il ne fait que toucher la page, le délai repart
+  let untouched = true;
+  const onGesture = () => {
+    if (!body.classList.contains('closed')) {
+      stopAuto();
+      if (scrollY < innerHeight * 0.1) waitThenGlide();
+    } else if (untouched) waitThenOpen();
+  };
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(e => addEventListener(e, onGesture, { passive: true }));
+  document.addEventListener('visibilitychange', onGesture);
+  history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
+  waitThenOpen();
+  $('close').onclick = () => {
+    untouched = false; // refermée exprès : elle ne se rouvre pas seule
+    stopAuto();
+    scrollTo({ top: 0, behavior: 'instant' });
+    body.classList.add('closed');
+    $('main').inert = true;
+    $('gate').focus();
+  };
+
+  // Défilement : photo d'accueil et enveloppe
+  if (!reduced) {
+    const envs = document.querySelectorAll('[data-env]');
+    const step = (p, from, to) => {
+      const t = Math.min(1, Math.max(0, (p - from) / (to - from)));
+      return t * t * (3 - 2 * t);
+    };
+    const mix = (a, b, t) => a + (b - a) * t;
+    onScroll = () => {
+      $('window').style.setProperty('--shift', `${Math.min(scrollY * 0.06, 40)}px`);
+
+      const box = $('post').getBoundingClientRect(),
+        view = $('cardClip').offsetHeight;
+      const p = -box.top / (box.height - view);
+      const opened = step(p, 0.03, 0.22),
+        out = step(p, 0.24, 0.64),
+        away = step(p, 0.62, 0.82);
+      const envH = envs[0].offsetHeight,
+        cardH = $('card').offsetHeight;
+      const scale = Math.min(1, (view * 0.92) / cardH);
+
+      // place pour le rabat ouvert, même sur un écran peu haut
+      const start = mix((view - envH) / 2, Math.max((view - envH) / 2, envH * 0.67 + 12), opened);
+      const envY = mix(mix(start, view - envH * 0.8, out), view + envH, away);
+      const cardY = mix(start + 12, (view - cardH * scale) / 2, out);
+      const turn = Math.cos(opened * Math.PI); // 1 : fermé, -1 : ouvert
+      envs.forEach(e => {
+        e.style.transform = `translateY(${envY}px)`;
+      });
+      $('flap').style.transform += ` scaleY(${turn})`;
+      $('flap').style.zIndex = turn > 0 ? 4 : 1;
+      $('flapOut').style.display = $('monogram').style.display = turn > 0 ? '' : 'none';
+      $('flapIn').style.display = turn > 0 ? 'none' : '';
+      $('card').style.transform = `translateY(${cardY}px) scale(${scale})`;
+      // la carte ne dépasse jamais sous l'enveloppe
+      $('cardClip').style.clipPath = `inset(0 0 ${Math.max(0, view - envY - envH + 4)}px 0)`;
+      $('scrollHint').style.opacity = 1 - step(p, 0.1, 0.25);
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    new ResizeObserver(onScroll).observe($('card'));
+    onScroll();
+  }
+
+  // Compte à rebours
+  const target = new Date(c.date_compte_a_rebours).getTime();
+  let timer;
+  const tick = () => {
+    clearTimeout(timer);
+    const left = Math.floor((target - Date.now()) / 1000);
+    if (!(left > 0)) {
+      $('countTitle').textContent = c.compteur_fini;
+      $('numbers').hidden = true;
+      return;
+    }
+    $('d').textContent = Math.floor(left / 86400);
+    $('h').textContent = Math.floor(left / 3600) % 24;
+    $('m').textContent = Math.floor(left / 60) % 60;
+    $('s').textContent = left % 60;
+    timer = setTimeout(tick, 1000);
+  };
+  tick();
+
+  document.querySelectorAll('.rise').forEach(el => seen.observe(el));
+}
+
+function fail(text) {
+  const d = document.createElement('div');
+  d.className = 'error';
+  d.textContent = text;
+  body.append(d);
+}
+
+// Les textes sont dans le bloc JSON « contenu », au début de la page
+try {
+  start(JSON.parse($('contenu').textContent));
+} catch (e) {
+  fail(`Erreur dans les textes (début de index.html) : vérifiez les guillemets et les virgules.\n${e.message}`);
+}
+</script>
 </body>
 </html>
