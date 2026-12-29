@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Gilda+Display&family=Mirza:wght@400;500&family=Mulish:wght@400;700&family=Amiri&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<!-- Tous les textes viennent de contenu.txt : data-t="nom_du_champ" -->
+<body class="closed">
+
+<button id="lang" type="button" data-t="bouton_langue"></button>
+
+<!-- Carte fermée par un cachet de cire : un clic l'ouvre -->
+<button id="gate" type="button">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="gMauve" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#5d2a55"/><stop offset=".55" stop-color="#a56c98"/><stop offset="1" stop-color="#d9b0cd"/></linearGradient>
+    <linearGradient id="gPale" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#a87896"/><stop offset=".5" stop-color="#dcbccb"/><stop offset="1" stop-color="#f6e6e6"/></linearGradient>
+    <linearGradient id="gNight" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#3a0d2f"/><stop offset="1" stop-color="#6d2f5d"/></linearGradient>
+    <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e2cba6"/><stop offset=".5" stop-color="#b3977a"/><stop offset="1" stop-color="#85664f"/></linearGradient>
+    <radialGradient id="gWax" cx=".36" cy=".3" r=".8"><stop stop-color="#94476f"/><stop offset=".5" stop-color="#5f1c43"/><stop offset="1" stop-color="#360b26"/></radialGradient>
+  </defs></svg>
+  <span class="night night-a" data-art="nightA"></span><span class="night night-b" data-art="nightB"></span>
+  <span class="gilt"></span>
+  <span class="sprig sprig-a" data-art="sprigA"></span><span class="sprig sprig-b" data-art="sprigB"></span>
+  <span class="folder">
+    <span class="page"><span id="g1"></span><em data-t="liaison"></em><span id="g2"></span></span>
+    <span class="cover">
+      <span class="posy posy-a" data-art="posyA"></span><span class="posy posy-b" data-art="posyB"></span>
+      <span class="seal"><span data-art="wax"></span><b id="sealText" dir="ltr"></b></span>
+      <span class="cover-text" data-t="porte_texte"></span>
+    </span>
+  </span>
+  <span class="gate-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span data-t="porte_texte"></span></span>
+</button>
+
+<main id="main" inert>
+  <section class="hero">
+    <div class="shot" id="window"><img id="photo" alt="" hidden></div>
+    <div class="names">
+      <h1><span id="n1"></span><em data-t="liaison"></em><span id="n2"></span></h1>
+      <p data-t="date_texte"></p>
+    </div>
+    <span class="hero-r" data-art="posyB"></span>
+  </section>
+
+  <!-- Enveloppe : le défilement ouvre le rabat, puis la carte sort -->
+  <section class="post" id="post">
+    <div class="stage">
+      <div class="env env-back" data-env>
+        <svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" rx="6" fill="#32092a"/></svg>
+      </div>
+      <div class="env env-flap" id="flap" data-env>
+        <svg viewBox="0 0 600 400" aria-hidden="true">
+          <defs><clipPath id="flapShape"><path d="M0 0H600C520 90 400 262 300 262S80 90 0 0Z"/></clipPath></defs>
+          <g id="flapOut">
+            <path fill="#6a2858" d="M0 0H600C520 90 400 262 300 262S80 90 0 0Z"/>
+            <path class="pearls" d="M30 14C110 106 214 244 300 244S490 106 570 14"/>
+          </g>
+          <g id="flapIn" clip-path="url(#flapShape)">
+            <rect width="600" height="270" fill="#ecdcd9"/>
+            <g id="liner"></g>
+          </g>
+        </svg>
+        <span class="monogram" id="monogram" dir="ltr"></span>
+      </div>
+      <div class="card-clip" id="cardClip">
+        <!-- Carte bilingue : data-ar lit le bloc "arabe", data-fr les textes français -->
+        <article class="card" id="card">
+          <span class="corner k1" data-art="posyA"></span><span class="corner k2" data-art="posyB"></span>
+          <span class="corner k3" data-art="posyB"></span><span class="corner k4" data-art="posyA"></span>
+          <div class="card-ar" lang="ar" dir="rtl">
+            <p class="basmala" data-fr="carte_basmala"></p>
+            <p class="verse" data-fr="carte_verset"></p>
+            <p data-ar="carte_salutation"></p>
+            <p data-ar="carte_familles"></p>
+            <p data-ar="carte_invitation"></p>
+            <h2><span data-ar="prenom_1"></span> <em data-ar="liaison"></em> <span data-ar="prenom_2"></span></h2>
+            <p data-ar="carte_details"></p>
+            <p class="wish" data-ar="carte_fin"></p>
+          </div>
+          <svg class="flourish" viewBox="0 0 200 24" aria-hidden="true"><path d="M4 12C30 0 52 22 84 12M196 12C170 0 148 22 116 12"/><path class="gem" d="M100 3l9 9-9 9-9-9z"/></svg>
+          <div class="card-fr" lang="fr" dir="ltr">
+            <p data-fr="carte_familles"></p>
+            <p data-fr="carte_invitation"></p>
+            <h2><span id="c1"></span> <em data-fr="liaison"></em> <span id="c2"></span></h2>
+            <p><span data-fr="date_texte"></span><br><span data-fr="carte_heure"></span><br><span data-fr="carte_salle"></span>, <span data-fr="lieu_nom"></span></p>
+            <p class="wish" data-fr="carte_fin"></p>
+          </div>
+          <a class="card-map" id="cardMap" target="_blank" rel="noopener" data-t="lieu_bouton"></a>
+        </article>
+      </div>
+      <div class="env env-front" data-env>
+        <svg viewBox="0 0 600 400" aria-hidden="true">
+          <defs><clipPath id="pocket"><path d="M0 0C110 130 200 236 300 236S490 130 600 0V394a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6Z"/></clipPath></defs>
+          <g clip-path="url(#pocket)">
+            <rect width="600" height="400" fill="#4f1742"/>
+            <g id="pocketArt"></g>
+          </g>
+          <path class="pearls" d="M4 24C114 150 204 252 300 252S486 150 596 24"/>
+        </svg>
+      </div>
+      <p class="scroll-hint" id="scrollHint" data-t="defiler"></p>
+    </div>
+  </section>
+
+  <section class="count">
+    <span class="night night-a" data-art="nightA"></span><span class="night night-b" data-art="nightB"></span>
+    <h2 id="countTitle" data-t="compteur_titre"></h2>
+    <div class="numbers" id="numbers">
+      <p><strong id="d"></strong><span data-t="compteur_jours"></span></p>
+      <p><strong id="h"></strong><span data-t="compteur_heures"></span></p>
+      <p><strong id="m"></strong><span data-t="compteur_minutes"></span></p>
+      <p><strong id="s"></strong><span data-t="compteur_secondes"></span></p>
+    </div>
+  </section>
+
+  <section class="venue">
+    <div class="venue-text rise">
+      <h2 data-t="lieu_titre"></h2>
+      <p class="place" data-t="lieu_nom"></p>
+      <p data-t="lieu_adresse"></p>
+      <a class="button" id="mapLink" target="_blank" rel="noopener" data-t="lieu_bouton"></a>
+    </div>
+    <iframe id="map" title="Carte du lieu" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+
+  <section class="bye">
+    <img id="photoFin" alt="" loading="lazy" hidden>
+    <p class="bye-text rise" data-t="message"></p>
+    <p class="rise" data-t="signature"></p>
+    <button class="button" id="close" type="button" data-t="bouton_refermer"></button>
+  </section>
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>
